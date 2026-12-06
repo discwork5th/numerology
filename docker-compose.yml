@@ -1,9 +1,13 @@
 services:
-  web:
+  numerology:
     image: caddy:2-alpine
     restart: unless-stopped
-    ports:
-      - "8080:80"
     volumes:
       - ./site:/srv:ro
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
