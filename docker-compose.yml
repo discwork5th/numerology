@@ -2,9 +2,11 @@ services:
   numerology:
     image: caddy:2-alpine
     restart: unless-stopped
+    # Подключаем папку проекта целиком: она не пересоздаётся при git pull,
+    # поэтому контейнер всегда видит свежие site/ и Caddyfile.
+    command: caddy run --config /app/Caddyfile --adapter caddyfile
     volumes:
-      - ./site:/srv:ro
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./:/app:ro
     networks:
       - web
 
