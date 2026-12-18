@@ -5,17 +5,18 @@
 - `site/` — готовый сайт (статичные файлы), его раздаёт контейнер.
 - `source/` — исходники (React + Vite). Формулы расчётов — `source/src/calc.js`.
   Пересборка: `cd source && npm i && npm run build`, затем содержимое `dist/` → `site/`.
-- `docker-compose.yml` + `Caddyfile` — контейнер с Caddy, который раздаёт `site/`.
+- `.github/workflows/pages.yml` — публикация на GitHub Pages: при каждом push в `main` выкладывается папка `site/`.
 
-## Деплой на сервере
+## Где живёт сайт
 
-Контейнер подключён к общей докер-сети `web`. Снаружи сайт доступен через Caddy
-проекта диплома: правило лежит в `/root/diploma-plm/deploy/sites/numerology.caddy`
-(живёт только на сервере).
+https://discwork5th.github.io/numerology/
 
-Первый запуск:
+Сайт собран с относительными путями (`base: './'` в `vite.config.js`), поэтому работает
+и из подпапки на GitHub Pages, и в корне своего домена.
 
-    git clone https://github.com/discwork5th/numerology.git
-    cd numerology && docker compose up -d
+Обновление: пересобрать `site/` (см. выше), сделать commit и push в `main` — через минуту-две сайт обновится сам.
 
-Обновление: `git pull` — и всё. Если менялся `docker-compose.yml`, ещё `docker compose up -d`.
+## Свой сервер (по желанию)
+
+`docker-compose.yml` + `Caddyfile` — контейнер с Caddy, который раздаёт `site/`, если когда-нибудь
+понадобится снова держать сайт на своём сервере: `docker compose up -d`.
